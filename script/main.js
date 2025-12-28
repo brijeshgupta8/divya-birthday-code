@@ -18,60 +18,90 @@ window.addEventListener("load", () => {
   });
 });
 
+// document.addEventListener("DOMContentLoaded", function () {
+//   const dayElement = document.getElementById("day");
+//   const monthElement = document.getElementById("month");
+//   const yearElement = document.getElementById("year");
+//   const ageElement = document.getElementById("age");
+
+//   const months = [
+//     "January",
+//     "February",
+//     "March",
+//     "April",
+//     "May",
+//     "June",
+//     "July",
+//     "August",
+//     "September",
+//     "October",
+//     "November",
+//     "December",
+//   ];
+
+//   const targetDay = 31;
+//   const targetMonthIndex = 11; // December
+//   const targetYear = 2025;
+//   const birthYear = 2019;
+
+//   let currentDay = 1;
+//   let currentMonthIndex = 0;
+//   let currentYear = birthYear;
+//   let currentAge = 0;
+
+//   const interval = setInterval(() => {
+//     // Update day, month, year, and age in the DOM
+//     dayElement.textContent = currentDay;
+//     monthElement.textContent = months[currentMonthIndex];
+//     yearElement.textContent = currentYear;
+//     ageElement.textContent = currentAge;
+
+//     // Smoothly increment day, month, year, and age
+//     if (currentDay < targetDay) {
+//       currentDay++;
+//     } else if (currentMonthIndex < targetMonthIndex) {
+//       currentDay = targetDay; // Fix day
+//       currentMonthIndex++;
+//     } else if (currentYear < targetYear) {
+//       currentMonthIndex = targetMonthIndex; // Fix month
+//       currentYear++;
+//       currentAge++;
+//     } else {
+//       // Stop animation when target is reached
+//       clearInterval(interval);
+//     }
+//   }, 250); // Smoother speed adjustment
+// });
+
+
 document.addEventListener("DOMContentLoaded", function () {
   const dayElement = document.getElementById("day");
   const monthElement = document.getElementById("month");
   const yearElement = document.getElementById("year");
   const ageElement = document.getElementById("age");
 
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-  ];
+  // --- Fixed birthday date ---
+  const targetDate = new Date(2025, 11, 31);   // 31 Dec 2025
+  const birthDate = new Date(2002, 11, 31);    // 31 Dec 2002
 
-  const targetDay = 7;
-  const targetMonthIndex = 11; // December
-  const targetYear = 2024;
-  const birthYear = 2001;
+  // Calculate age on that date
+  let age = targetDate.getFullYear() - birthDate.getFullYear();
 
-  let currentDay = 1;
-  let currentMonthIndex = 0;
-  let currentYear = birthYear;
-  let currentAge = 0;
+  // (extra safety if date wasn't birthday)
+  const beforeBirthday =
+    targetDate.getMonth() < birthDate.getMonth() ||
+    (targetDate.getMonth() === birthDate.getMonth() &&
+      targetDate.getDate() < birthDate.getDate());
 
-  const interval = setInterval(() => {
-    // Update day, month, year, and age in the DOM
-    dayElement.textContent = currentDay;
-    monthElement.textContent = months[currentMonthIndex];
-    yearElement.textContent = currentYear;
-    ageElement.textContent = currentAge;
+  if (beforeBirthday) age--;
 
-    // Smoothly increment day, month, year, and age
-    if (currentDay < targetDay) {
-      currentDay++;
-    } else if (currentMonthIndex < targetMonthIndex) {
-      currentDay = targetDay; // Fix day
-      currentMonthIndex++;
-    } else if (currentYear < targetYear) {
-      currentMonthIndex = targetMonthIndex; // Fix month
-      currentYear++;
-      currentAge++;
-    } else {
-      // Stop animation when target is reached
-      clearInterval(interval);
-    }
-  }, 250); // Smoother speed adjustment
+  // Update UI
+  dayElement.textContent = targetDate.getDate();
+  monthElement.textContent = "December";
+  yearElement.textContent = targetDate.getFullYear();
+  ageElement.textContent = age;
 });
+
 
 // animation timeline
 const animationTimeline = () => {
